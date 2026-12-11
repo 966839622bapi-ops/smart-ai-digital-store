@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="or">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="SMART AI DIGITAL STORE — digital products and resources.">
+<title>SMART AI DIGITAL STORE</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--line:#26364f;--ink:#f4f7fb;--muted:#aab7ca;--accent:#60d6b2;--blue:#7aa7ff}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:linear-gradient(150deg,#101c32,#080d17 65%);color:var(--ink);line-height:1.55}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}.top{padding:18px 0;border-bottom:1px solid var(--line)}.brand{font-weight:800;letter-spacing:.4px}.brand span{color:var(--accent)}
+.hero{padding:68px 0 48px}.tag{display:inline-block;color:var(--accent);border:1px solid #326b63;border-radius:99px;padding:5px 12px;font-size:13px}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.08;margin:18px 0}.hero p{max-width:650px;color:var(--muted);font-size:18px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}.btn{display:inline-block;padding:12px 18px;border-radius:10px;text-decoration:none;font-weight:700;background:var(--accent);color:#06251e}.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+section{padding:28px 0 48px}h2{font-size:26px;margin:0 0 8px}.sub{color:var(--muted);margin:0 0 22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px}
+.card{background:rgba(18,29,48,.92);border:1px solid var(--line);border-radius:16px;padding:20px}.emoji{font-size:28px}.card h3{margin:9px 0 5px}.card p{color:var(--muted);margin:0;font-size:14px}
+.note{border:1px dashed #536783;border-radius:14px;padding:16px;color:var(--muted);margin-top:20px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
+@media(max-width:600px){.hero{padding-top:48px}.hero p{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap brand">SMART AI <span>DIGITAL STORE</span></div></header>
+<main class="wrap">
+<section class="hero">
+<span class="tag">Welcome • ସ୍ୱାଗତ</span>
+<h1>Digital products.<br><span style="color:var(--accent)">Smarter possibilities.</span></h1>
+<p>ଆପଣଙ୍କର SMART AI DIGITAL STORE କୁ ସ୍ୱାଗତ। ଏଠାରେ e-books, templates, design resources, learning materials ଏବଂ ଅନ୍ୟାନ୍ୟ digital products ପାଇଁ ଏକ ସରଳ ଷ୍ଟୋର ପ୍ରସ୍ତୁତ ହେଉଛି।</p>
+<div class="actions"><a class="btn" href="#categories">Explore categories</a><a class="btn alt" href="#updates">Store updates</a></div>
+</section>
+<section id="categories">
+<h2>Explore categories</h2><p class="sub">ଡିଜିଟାଲ୍ ପ୍ରଡକ୍ଟ ବିଭାଗ</p>
+<div class="grid">
+<article class="card"><div class="emoji">📚</div><h3>E-books & Guides</h3><p>Digital books, guides and useful learning resources.</p></article>
+<article class="card"><div class="emoji">🎨</div><h3>Design & Templates</h3><p>Editable templates, graphics and creative assets.</p></article>
+<article class="card"><div class="emoji">🎓</div><h3>Courses & Learning</h3><p>Learning materials and educational downloads.</p></article>
+<article class="card"><div class="emoji">💻</div><h3>Software & Tools</h3><p>Useful digital tools, files and productivity resources.</p></article>
+<article class="card"><div class="emoji">🎵</div><h3>Media & Creatives</h3><p>Audio, video and other creative digital resources.</p></article>
+<article class="card"><div class="emoji">📦</div><h3>More Digital Products</h3><p>Additional digital products as the store grows.</p></article>
+</div>
+<div class="note"><strong>Store setup in progress:</strong> ଏହା ପ୍ରଥମ ଡେମୋ ଭର୍ସନ୍। ଏଠାରେ ଏପର୍ଯ୍ୟନ୍ତ ପ୍ରକୃତ ପ୍ରଡକ୍ଟ, ଅର୍ଡର, ପେମେଣ୍ଟ କିମ୍ବା ଡାଉନଲୋଡ୍ ସକ୍ରିୟ ହୋଇନାହିଁ। କ୍ରୟ କରିବା ପୂର୍ବରୁ ଏହି ସୁବିଧାଗୁଡ଼ିକ ସଂଯୋଗ କରାଯିବ।</div>
+</section>
+<section id="updates"><h2>Coming next</h2><p class="sub">ପରବର୍ତ୍ତୀ ପର୍ଯ୍ୟାୟରେ product listings, secure checkout, automatic delivery ଏବଂ installable Android-friendly PWA ସେଟଅପ୍ ଯୋଡ଼ାଯିବ। ମାଗଣା ସେବାର ସୀମା ଓ payment-provider ଖର୍ଚ୍ଚ ଲାଗୁ ହୋଇପାରେ।</p></section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> SMART AI DIGITAL STORE · Built step by step</div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body></html>
