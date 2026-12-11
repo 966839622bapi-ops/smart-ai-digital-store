@@ -30,7 +30,7 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 <span class="tag">Welcome • ସ୍ୱାଗତ</span>
 <h1>Digital products.<br><span style="color:var(--accent)">Smarter possibilities.</span></h1>
 <p>ଆପଣଙ୍କର SMART AI DIGITAL STORE କୁ ସ୍ୱାଗତ। ଏଠାରେ e-books, templates, design resources, learning materials ଏବଂ ଅନ୍ୟାନ୍ୟ digital products ପାଇଁ ଏକ ସରଳ ଷ୍ଟୋର ପ୍ରସ୍ତୁତ ହେଉଛି।</p>
-<div class="actions"><a class="btn" href="#categories">Explore categories</a><a class="btn alt" href="#updates">Store updates</a></div>
+<div class="actions"><a class="btn" href="#categories">Explore categories</a><a class="btn alt" href="#updates">Store updates</a><button class="btn alt" id="installBtn" type="button" hidden>Install App</button></div>
 </section>
 <section id="categories">
 <h2>Explore categories</h2><p class="sub">ଡିଜିଟାଲ୍ ପ୍ରଡକ୍ଟ ବିଭାଗ</p>
@@ -48,5 +48,12 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 </main>
 <footer><div class="wrap">© <span id="year"></span> SMART AI DIGITAL STORE · Built step by step</div></footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+<script>
+let deferredInstallPrompt;
+const installButton=document.getElementById("installBtn");
+window.addEventListener("beforeinstallprompt",event=>{event.preventDefault();deferredInstallPrompt=event;installButton.hidden=false;});
+installButton.addEventListener("click",async()=>{if(!deferredInstallPrompt)return;deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;installButton.hidden=true;});
+window.addEventListener("appinstalled",()=>{installButton.hidden=true;});
+if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}
+</script>
 </body></html>
