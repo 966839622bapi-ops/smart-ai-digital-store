@@ -19,6 +19,9 @@ section{padding:28px 0 48px}h2{font-size:26px;margin:0 0 8px}.sub{color:var(--mu
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
 @media(max-width:600px){.hero{padding-top:48px}.hero p{font-size:16px}}
 </style>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
 </head>
 <body>
 <header class="top"><div class="wrap brand">SMART AI <span>DIGITAL STORE</span></div></header>
@@ -45,4 +48,5 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 </main>
 <footer><div class="wrap">© <span id="year"></span> SMART AI DIGITAL STORE · Built step by step</div></footer>
 <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
 </body></html>
