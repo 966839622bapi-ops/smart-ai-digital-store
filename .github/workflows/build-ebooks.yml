@@ -21,7 +21,7 @@ jobs:
       - name: Install PDF tools and Odia fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y pandoc texlive-xetex texlive-fonts-recommended fonts-lohit-odia fonts-noto-core zip
+          sudo apt-get install -y pandoc texlive-xetex texlive-fonts-recommended fonts-lohit-oriya fonts-noto-core zip
           fc-list :lang=or family | sort -u
 
       - name: Build five PDF e-books
