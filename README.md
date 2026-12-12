@@ -18,3 +18,14 @@ This is a static website and can be hosted with GitHub Pages on a public reposit
 5. Add transparent pricing rules; AI-suggested prices should be reviewed before publication.
 
 Never put payment secrets or private API keys in this repository or browser-side code.
+
+
+## Digital guide source drafts
+The first-edition bilingual guide manuscripts are stored in `products/`:
+- `01-ai-tools-guide-2026.md`
+- `02-digital-business-guide-2026.md`
+- `03-online-earning-guide-2026.md`
+- `04-chatgpt-odia-guide.md`
+- `05-ai-digital-services-catalogue.md`
+
+These are editable Markdown source drafts, not final designed PDF products. They must be proofread, formatted with an embedded Odia-capable font, exported to PDF, and reviewed before sale. Do not expose paid downloads until secure payment verification and protected delivery are implemented.
