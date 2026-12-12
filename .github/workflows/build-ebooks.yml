@@ -1,0 +1,55 @@
+name: Build SMART AI DIGITAL STORE e-books
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "products/*.md"
+      - ".github/workflows/build-ebooks.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install PDF tools and Odia fonts
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc texlive-xetex texlive-fonts-recommended fonts-noto-core zip
+          fc-list :lang=or family | sort -u
+
+      - name: Build five PDF e-books
+        run: |
+          mkdir -p dist
+          set -e
+          for file in products/*.md; do
+            case "$file" in
+              products/01-ai-tools-guide-2026.md) out="01_AI_Tools_Guide_2026.pdf" ;;
+              products/02-digital-business-guide-2026.md) out="02_Digital_Business_Guide_2026.pdf" ;;
+              products/03-online-earning-guide-2026.md) out="03_Online_Earning_Guide_2026.pdf" ;;
+              products/04-chatgpt-odia-guide.md) out="04_ChatGPT_Odia_Guide.pdf" ;;
+              products/05-ai-digital-services-catalogue.md) out="05_AI_Digital_Services_Catalogue.pdf" ;;
+              *) continue ;;
+            esac
+            pandoc "$file" -o "dist/$out" --pdf-engine=xelatex -V mainfont="Noto Sans Oriya" -V geometry:margin=20mm -V fontsize=11pt
+          done
+          test "$(find dist -maxdepth 1 -name '*.pdf' | wc -l)" -eq 5
+          cd dist
+          zip -j ../SMART_AI_DIGITAL_STORE_5_EBOOKS.zip ./*.pdf
+          cd ..
+
+      - name: Upload ZIP and individual PDFs
+        uses: actions/upload-artifact@v4
+        with:
+          name: SMART-AI-DIGITAL-STORE-PDFs-and-ZIP
+          path: |
+            SMART_AI_DIGITAL_STORE_5_EBOOKS.zip
+            dist/*.pdf
+          if-no-files-found: error
+          retention-days: 30
