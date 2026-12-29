@@ -1,4 +1,4 @@
-import { verifyCheckoutSignature, verifyWebhookSignature } from "./razorpay.js";
+import { verifyCheckoutSignature, verifyWebhookSignature, matchesCapturedPayment } from "./razorpay.js";
 
 const PRODUCTS = {
   "ai-tools-guide-2026": { file: "01_AI_Tools_Guide_2026.pdf", amount: 4900 },
@@ -123,16 +123,16 @@ async function handleWebhook(request, env) {
   if (event.event !== "payment.captured") return json({ received: true, ignored: true });
 
   const payment = event.payload?.payment?.entity;
-  if (!payment?.id || !payment?.order_id || !Number.isInteger(payment.amount) || payment.currency !== "INR") return text("Invalid payment event", 400);
+  if (!payment?.id || !payment?.order_id || payment.status !== "captured" || !Number.isInteger(payment.amount) || payment.currency !== "INR") return text("Invalid payment event", 400);
 
   const order = await env.DB.prepare(
     "SELECT order_id, amount_paise, currency FROM orders WHERE provider_order_id = ? AND provider = 'razorpay'",
   ).bind(payment.order_id).first();
-  if (!order || order.amount_paise !== payment.amount || order.currency !== payment.currency) return text("Order mismatch", 409);
+  if (!order || !matchesCapturedPayment(payment, order, payment.order_id)) return text("Order mismatch", 409);
 
   await env.DB.prepare(
-    "UPDATE orders SET payment_status = 'paid', provider_payment_id = ?, paid_at = COALESCE(paid_at, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE order_id = ? AND payment_status IN ('created','authorized','paid') AND amount_paise = ?",
-  ).bind(payment.id, order.order_id, payment.amount).run();
+    "UPDATE orders SET payment_status = 'paid', provider_payment_id = ?, paid_at = COALESCE(paid_at, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE order_id = ? AND amount_paise = ? AND (payment_status IN ('created','authorized') OR (payment_status = 'paid' AND provider_payment_id = ?))",
+  ).bind(payment.id, order.order_id, payment.amount, payment.id).run();
   return json({ received: true });
 }
 
