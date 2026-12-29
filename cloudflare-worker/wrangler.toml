@@ -1,0 +1,13 @@
+name = "smart-ai-digital-store-download"
+main = "src/index.js"
+compatibility_date = "2026-12-29"
+
+# Create a PRIVATE R2 bucket, then replace the placeholder bucket_name.
+[[r2_buckets]]
+binding = "PAID_FILES"
+bucket_name = "REPLACE_WITH_PRIVATE_R2_BUCKET_NAME"
+
+# Set DOWNLOAD_SIGNING_SECRET with: npx wrangler secret put DOWNLOAD_SIGNING_SECRET
+# Keep STORE_SALES_ENABLED false until payment verification and end-to-end tests pass.
+[vars]
+STORE_SALES_ENABLED = "false"
