@@ -127,3 +127,9 @@ The five corrected Odia PDFs and their ZIP have passed local file-integrity, PDF
 - Coverage: valid token creation, mismatched payment ID creates no token, and the unique order index rejects a second token.
 - GitHub Actions now runs both Node tests and the SQLite regression tests.
 - The connector did not return a workflow run for the latest push commit; CI execution remains unverified. SQLite tests are a local SQLite compatibility check, not a substitute for Cloudflare D1 integration or Razorpay sandbox tests.
+
+### PDF Version 3 automated QA (29 Dec 2026)
+- Rechecked the v3 ZIP: CRC integrity passed and exactly five PDF entries are present.
+- All five PDFs open, have two pages each, embed Noto Sans Oriya, and contain extracted Odia Unicode text.
+- Added `PDF_RELEASE_QA_V3.md` with per-file counts and limitations.
+- Remaining: full Odia proofreading and Android viewer compatibility are not proven by automated checks. Do not enable sales based on this QA alone.
