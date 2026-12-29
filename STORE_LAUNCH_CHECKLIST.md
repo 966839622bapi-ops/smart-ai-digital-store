@@ -87,3 +87,11 @@ The five corrected Odia PDFs and their ZIP have passed local file-integrity, PDF
 - [x] Added customer-facing pre-purchase notes: paid downloads are unavailable, no payment details are being collected, and guides do not guarantee income.
 - [ ] Add verified business contact details, privacy policy, terms and refund policy before any sales launch.
 - [ ] Confirm all visible catalogue descriptions match the final corrected PDFs.
+
+
+## Policy draft preparation (2026-12-29)
+- [x] Created draft Privacy Policy, Terms & Conditions and Refund Policy pages with Odia/English explanations.
+- [x] Added footer links to the policy drafts and clearly labelled them as drafts.
+- [ ] Replace all business identity, address and contact placeholders with verified details.
+- [ ] Review policies for applicable Indian consumer, privacy and digital-commerce requirements before publication.
+- [ ] Publish final policies only after review; keep payment activation disabled until all launch checks pass.
