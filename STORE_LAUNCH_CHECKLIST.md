@@ -95,3 +95,12 @@ The five corrected Odia PDFs and their ZIP have passed local file-integrity, PDF
 - [ ] Replace all business identity, address and contact placeholders with verified details.
 - [ ] Review policies for applicable Indian consumer, privacy and digital-commerce requirements before publication.
 - [ ] Publish final policies only after review; keep payment activation disabled until all launch checks pass.
+
+
+## PDF content QA pass (2026-12-29)
+- [x] Extracted and reviewed text from all five final PDFs; each file has 2 pages and extractable Odia text.
+- [x] Confirmed embedded Odia fonts in all five PDFs.
+- [x] Found and corrected a count mismatch in the ChatGPT Odia Guide: section 9 said 10 prompts but listed only 5; added five more practical prompts and regenerated the PDF.
+- [x] Rebuilt the five-PDF ZIP and verified archive integrity and exactly five PDF entries.
+- [ ] Native Odia-language human proofreading remains recommended for spelling, idiom and factual nuance before sales launch.
+- [ ] Recheck the regenerated ZIP on an Android device when practical; do not accept paid orders until delivery has been tested end-to-end.
