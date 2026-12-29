@@ -40,6 +40,7 @@
 - [x] Added a separate Cloudflare Worker scaffold under `cloudflare-worker/`.
 - [x] Added a health endpoint and signed, expiring download-token verification with a fixed product-to-object allowlist.
 - [x] Kept the download endpoint fail-closed; sales are hard-disabled in code and environment configuration.
+- [x] Added Node.js smoke tests and a GitHub Actions workflow; all three local smoke tests passed (health, fail-closed download, unknown route).
 - [ ] Create and bind a private Cloudflare R2 bucket; upload corrected PDFs privately.
 - [ ] Deploy and test the Worker separately; deployment has NOT been performed from this repository change.
 - [ ] Implement payment order creation, server-side gateway signature/webhook verification, durable order records, token issuance and replay/download-limit controls.
