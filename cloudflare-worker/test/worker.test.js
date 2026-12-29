@@ -19,6 +19,30 @@ test("download endpoint remains disabled even when environment flag is true", as
   assert.match(await response.text(), /not active/i);
 });
 
+test("order creation is disabled", async () => {
+  const response = await worker.fetch(
+    new Request("https://store.example/api/create-order", { method: "POST", body: JSON.stringify({ product: "ai-tools-guide-2026" }) }),
+    { STORE_SALES_ENABLED: "true" },
+  );
+  assert.equal(response.status, 503);
+});
+
+test("payment confirmation is disabled", async () => {
+  const response = await worker.fetch(
+    new Request("https://store.example/api/confirm-payment", { method: "POST", body: "{}" }),
+    { STORE_SALES_ENABLED: "true" },
+  );
+  assert.equal(response.status, 503);
+});
+
+test("webhook processing is disabled", async () => {
+  const response = await worker.fetch(
+    new Request("https://store.example/api/razorpay/webhook", { method: "POST", body: "{}" }),
+    { STORE_SALES_ENABLED: "true" },
+  );
+  assert.equal(response.status, 503);
+});
+
 test("unknown routes are not found", async () => {
   const response = await worker.fetch(new Request("https://store.example/not-a-route"), {});
   assert.equal(response.status, 404);
