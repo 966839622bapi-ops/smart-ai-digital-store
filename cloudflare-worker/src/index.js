@@ -179,7 +179,11 @@ async function confirmPayment(request, env) {
   ).bind(tokenId, tokenHash, expiresAt, order.order_id, paymentId);
   try {
     const results = await env.DB.batch([markPaid, insertToken]);
-    if (!results[0]?.meta?.changes) return json({ error: "Payment conflicts with the current order state" }, 409);
+    if (!results[0]?.meta?.changes || !results[1]?.meta?.changes) {
+      // A zero-row token insert must never be reported as a successful settlement.
+      // The INSERT ... SELECT is constrained to the exact paid order/payment pair.
+      return json({ error: "Payment conflicts with the current order state or token could not be issued" }, 409);
+    }
   } catch {
     // D1 batch is transactional: a failed insert does not leave an order
     // marked paid without the corresponding download-token record.
