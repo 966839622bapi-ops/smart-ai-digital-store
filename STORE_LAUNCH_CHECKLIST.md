@@ -117,3 +117,7 @@ The five corrected Odia PDFs and their ZIP have passed local file-integrity, PDF
 - Added tests for successful update+insert, zero-row token insert, zero-row paid update, and empty/missing batch results.
 - GitHub Actions run for the latest test commit was not returned; do not treat CI as passed.
 - Still pending: run the full Node test suite in CI and verify D1 batch rollback/unique-index behavior against a real Cloudflare D1 database before enabling sales.
+
+### Download-token SQL correction (29 Dec 2026)
+- Corrected the token INSERT ... SELECT statement so its selected value count matches the six target columns; the previous SQL had one extra selected expression and would fail when confirmation reached token insertion.
+- Payment remains hard-disabled. This SQL correction still needs execution against a real D1 database and end-to-end sandbox verification before sales can be enabled.
