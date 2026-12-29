@@ -12,8 +12,8 @@ bucket_name = "REPLACE_WITH_PRIVATE_R2_BUCKET_NAME"
 [vars]
 STORE_SALES_ENABLED = "false"
 
-# Optional D1 order ledger foundation. Create the database and replace the placeholders
-# before deploying a future payment-verification implementation.
+# D1 order ledger used by the currently scaffolded (but hard-disabled) payment routes.
+# Create the database and replace the placeholders before deploying this Worker.
 [[d1_databases]]
 binding = "DB"
 database_name = "REPLACE_WITH_D1_DATABASE_NAME"
