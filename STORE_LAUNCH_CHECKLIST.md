@@ -164,3 +164,10 @@ The five corrected Odia PDFs and their ZIP have passed local file-integrity, PDF
 - [ ] Live Cloudflare D1/R2 and Razorpay sandbox end-to-end tests remain outstanding; CI success does not authorize sales activation.
 
 - CORS setup contract documented in commit `e3dbee6703e036d4bcf6aa2f4311e3eb66803447`; actual CORS remains unconfigured until the deployed storefront origin and separate Worker endpoint are verified.
+
+
+### Deployment-readiness regression tests (29 Dec 2026)
+- [x] Added six automated checks for the disabled-by-default deployment guard, exact D1/R2 binding names, explicit unconfigured resource placeholders, both D1 migrations, private R2 and strict CORS documentation, and required secret-name documentation.
+- [x] GitHub Actions run #37 completed successfully for commit `bcc04ccd37328d7095ccd7e8913e16465bc539d2`.
+- [ ] These are repository/configuration checks only. Actual Cloudflare R2/D1 resources, secrets, deployment, live D1 behavior and Razorpay sandbox transactions remain unconfigured/unverified.
+- [ ] Keep payment and download routes disabled until end-to-end tests are completed.
