@@ -27,3 +27,7 @@ jobs:
         with:
           node-version: 22
       - run: npm test
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - run: python -m unittest discover -s test -p '*_test.py'
