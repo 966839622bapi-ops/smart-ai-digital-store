@@ -104,3 +104,10 @@ The five corrected Odia PDFs and their ZIP have passed local file-integrity, PDF
 - [x] Rebuilt the five-PDF ZIP and verified archive integrity and exactly five PDF entries.
 - [ ] Native Odia-language human proofreading remains recommended for spelling, idiom and factual nuance before sales launch.
 - [ ] Recheck the regenerated ZIP on an Android device when practical; do not accept paid orders until delivery has been tested end-to-end.
+
+
+## Payment/token consistency hardening (2026-12-29)
+- [x] Changed payment confirmation to use a D1 transactional batch for the paid-order update and download-token insert.
+- [x] Made token insertion conditional on the matching order being marked paid with the same provider payment ID.
+- [ ] Verify D1 batch rollback and uniqueness behavior against a real test database before launch.
+- [ ] Decide whether download attempts consumed by interrupted streams are acceptable; currently the attempt is counted before streaming completes.
