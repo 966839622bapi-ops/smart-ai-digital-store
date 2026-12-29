@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { verifyCheckoutSignature, verifyWebhookSignature } from "../src/razorpay.js";
+import { verifyCheckoutSignature, verifyWebhookSignature, matchesCapturedPayment } from "../src/razorpay.js";
 
 async function sign(secret, message) {
   const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), {name:"HMAC",hash:"SHA-256"}, false, ["sign"]);
@@ -28,4 +28,14 @@ test("rejects webhook signature if raw body changes", async () => {
   const body = '{"event":"payment.captured"}';
   const sig = await sign("webhook-secret", body);
   assert.equal(await verifyWebhookSignature({rawBody:body+" ",signature:sig,webhookSecret:"webhook-secret"}), false);
+});
+
+
+test("accepts only a captured payment matching the local order", () => {
+  const order = { amount_paise: 4900, currency: "INR" };
+  const payment = { id: "pay_123", order_id: "order_123", amount: 4900, currency: "INR", status: "captured" };
+  assert.equal(matchesCapturedPayment(payment, order, "order_123"), true);
+  assert.equal(matchesCapturedPayment({ ...payment, status: "authorized" }, order, "order_123"), false);
+  assert.equal(matchesCapturedPayment({ ...payment, amount: 1 }, order, "order_123"), false);
+  assert.equal(matchesCapturedPayment({ ...payment, order_id: "order_other" }, order, "order_123"), false);
 });
