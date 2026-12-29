@@ -42,6 +42,7 @@
 - [x] Kept the download endpoint fail-closed; sales are hard-disabled in code and environment configuration.
 - [x] Added Node.js smoke tests and a GitHub Actions workflow; all three local smoke tests passed (health, fail-closed download, unknown route).
 - [x] Write step-by-step Cloudflare private R2 and Worker setup guide (`cloudflare-worker/CLOUDFLARE_SETUP.md`).
+- [x] Add a D1 SQL schema foundation for order records and limited/expiring download-token metadata; not yet applied to a live database.
 - [ ] Create and bind a private Cloudflare R2 bucket; upload corrected PDFs privately.
 - [ ] Deploy and test the Worker separately; deployment has NOT been performed from this repository change.
 - [ ] Implement payment order creation, server-side gateway signature/webhook verification, durable order records, token issuance and replay/download-limit controls.
