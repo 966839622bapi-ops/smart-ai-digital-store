@@ -26,7 +26,7 @@ Never commit credentials or place Razorpay secret keys in browser code.
 
 ## Local tests
 
-Run `npm test` from this directory using Node.js 22 or a compatible current Node release. These tests cover signature helpers and the disabled-by-default API guard. They do not substitute for Cloudflare D1/R2 integration tests or Razorpay sandbox transactions.
+Run `npm test` from this directory using Node.js 22 or a compatible current Node release. These tests cover signature helpers and the disabled-by-default API guard. They do not substitute for Cloudflare D1/R2 integration tests or Razorpay sandbox transactions. The payment-confirmation code uses a transactional D1 batch to couple the paid-state update with token insertion; this behavior still requires a live D1 integration test.
 
 ## Current limitations
 
@@ -34,4 +34,4 @@ Run `npm test` from this directory using Node.js 22 or a compatible current Node
 - R2/D1 resources and secrets have not been configured here.
 - The storefront is not connected to these API routes.
 - Only five individual guides at ₹49 each are allowlisted; the proposed ₹199 bundle is not implemented.
-- No live Razorpay test transaction, real download, Android-device check, or production deployment has been verified.
+- No live Razorpay test transaction, real download, Android-device check, or production deployment has been verified.\n- A download attempt is counted before the R2 response body finishes streaming; a disconnected client may consume an attempt. Treat the three-attempt limit as conservative until a resumable delivery design is tested.
