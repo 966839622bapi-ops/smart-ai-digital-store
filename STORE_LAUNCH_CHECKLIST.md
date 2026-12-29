@@ -58,3 +58,15 @@ The five corrected Odia PDFs and their ZIP have passed local file-integrity, PDF
 - [ ] Integrate verified webhook processing with D1 order rows and strict order/amount/currency matching.
 - [ ] Implement server-side Razorpay order creation and payment confirmation handling.
 - [ ] Add durable idempotency, replay prevention, and token issuance only after verified payment.
+
+## Server-side payment and download flow scaffold (2026-12-29)
+- [x] Added server-side Razorpay order creation route for the five single guides at ₹49 each.
+- [x] Added webhook signature verification and D1 order/amount/currency matching for captured events.
+- [x] Added Checkout signature verification plus server-side Razorpay payment fetch before marking an order paid.
+- [x] Added short-lived signed download links, hashed-token lookup, paid-order checks, and atomic download-count limit updates.
+- [x] Expanded smoke tests to confirm order creation, payment confirmation, webhook, and download routes remain disabled.
+- [ ] Run automated GitHub Actions tests and inspect their result.
+- [ ] Configure real R2 and D1 resources and Worker secrets in Cloudflare.
+- [ ] Connect the storefront UI to the API only after backend configuration and sandbox testing.
+- [ ] Perform Razorpay test-mode transactions and full protected-download tests.
+- [ ] Implement bundle order and ZIP delivery separately; bundle is not currently supported by the Worker.
