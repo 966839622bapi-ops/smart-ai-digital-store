@@ -91,6 +91,18 @@ npx wrangler deploy
 
 Then perform the disabled-by-default smoke tests in section C. The health endpoint should report `salesEnabled: false`; all payment/download API routes should remain blocked with HTTP 503. Do not connect the storefront or enable sales during this preparation.
 
-## F. What has and has not been completed
+## F. Browser/API CORS contract (prepare only; not enabled)
+
+Before connecting the storefront to this separate Worker:
+1. Confirm the exact public storefront origin from the deployed site (scheme + hostname only). Do not guess it from an old deployment URL.
+2. Add only that exact origin to a server-side allowlist. Never use `*`, substring matching, reflected arbitrary origins, or credentialed CORS.
+3. For browser requests, allow only the required methods (`GET, POST, OPTIONS`) and headers (`Content-Type`, plus any explicitly required payment-provider header); expose no secrets.
+4. Handle preflight `OPTIONS` requests consistently, including the same allow-origin decision as the actual request. Reject unknown origins without granting CORS access.
+5. Keep `Access-Control-Allow-Credentials` absent/false. Do not store Razorpay secrets or signing secrets in browser code.
+6. Test allowed origin, unknown origin, missing Origin, preflight method/header combinations, and disabled API responses before any frontend connection.
+
+This is documentation only. No CORS allowlist or browser-to-Worker connection has been activated. The storefront origin must be verified against the live deployment first.
+
+## G. What has and has not been completed
 
 Repository work has prepared the Worker source, schema migrations, setup instructions and automated regression tests. It has **not** created Cloudflare resources, uploaded private files, configured secrets, deployed this Worker, connected the storefront, or completed Razorpay sandbox/D1/R2 end-to-end tests. Those steps require the store owner's Cloudflare account and must be performed there; no account credentials should be shared in chat.
