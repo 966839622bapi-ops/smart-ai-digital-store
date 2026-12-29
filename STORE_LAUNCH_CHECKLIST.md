@@ -153,7 +153,8 @@ The five corrected Odia PDFs and their ZIP have passed local file-integrity, PDF
 - [x] Added a test confirming the unsupported bundle remains explicitly marked as unsupported.
 - [x] Added tests confirming product cards have no checkout controls and the storefront continues to disclose that proposed prices are not active payment requests.
 - [x] GitHub Actions Worker scaffold tests passed in run #35 for storefront regression-test commit `400b9590c49ca47c0ce0c153c74307a2a007f5a8` (Node.js and Python/SQLite workflow); checklist-only commit `902e4c1d73cdc2a134dfc461be58e9835996bf04` did not trigger a run because it changed no workflow-path files.
-- [ ] After separate Worker deployment, decide and configure a strict allowed-origin CORS policy before any browser-to-Worker API connection. Do not use wildcard origins with credentialed requests.
+- [x] Documented the strict allowed-origin CORS contract in `cloudflare-worker/CLOUDFLARE_SETUP.md` (documentation only; no origin is configured yet).
+- [ ] After separate Worker deployment, verify the live storefront origin and implement/test its exact CORS allowlist before any browser-to-Worker API connection. Do not use wildcard origins with credentialed requests.
 - [ ] Keep checkout disconnected until D1/R2 setup, Razorpay test-mode, and protected-download tests are complete.
 
 
@@ -161,3 +162,5 @@ The five corrected Odia PDFs and their ZIP have passed local file-integrity, PDF
 - [x] GitHub Actions run #35 completed successfully for commit `400b9590c49ca47c0ce0c153c74307a2a007f5a8`.
 - [x] The run covers the storefront/backend product-ID alignment, unsupported bundle marker, absence of checkout controls, and proposed-price/payment disclosure tests, alongside the existing Node and SQLite tests.
 - [ ] Live Cloudflare D1/R2 and Razorpay sandbox end-to-end tests remain outstanding; CI success does not authorize sales activation.
+
+- CORS setup contract documented in commit `e3dbee6703e036d4bcf6aa2f4311e3eb66803447`; actual CORS remains unconfigured until the deployed storefront origin and separate Worker endpoint are verified.
