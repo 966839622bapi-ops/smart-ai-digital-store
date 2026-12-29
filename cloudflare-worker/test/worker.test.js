@@ -47,3 +47,20 @@ test("unknown routes are not found", async () => {
   const response = await worker.fetch(new Request("https://store.example/not-a-route"), {});
   assert.equal(response.status, 404);
 });
+
+
+test("API remains fail-closed for repeated confirmation callbacks", async () => {
+  const response = await worker.fetch(
+    new Request("https://store.example/api/confirm-payment", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        razorpay_order_id: "order_existing",
+        razorpay_payment_id: "pay_existing",
+        razorpay_signature: "signature",
+      }),
+    }),
+    { STORE_SALES_ENABLED: "true" },
+  );
+  assert.equal(response.status, 503);
+});
