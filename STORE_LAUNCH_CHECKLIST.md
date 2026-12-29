@@ -133,3 +133,10 @@ The five corrected Odia PDFs and their ZIP have passed local file-integrity, PDF
 - All five PDFs open, have two pages each, embed Noto Sans Oriya, and contain extracted Odia Unicode text.
 - Added `PDF_RELEASE_QA_V3.md` with per-file counts and limitations.
 - Remaining: full Odia proofreading and Android viewer compatibility are not proven by automated checks. Do not enable sales based on this QA alone.
+
+### Settlement regression tests — verified (29 Dec 2026)
+- Expanded SQLite tests: wrong amount cannot mark an order paid; failed orders cannot be settled.
+- Local Python unittest execution: 5 tests passed.
+- GitHub Actions run #31 for commit `6125fbadedb652a94636316ead82f0aa278ad8f3`: completed successfully. Node test step and Python SQLite test step both succeeded.
+- Scope limitation: CI validates Node unit tests and SQLite-compatible schema/query behavior. It does not prove Cloudflare D1 production behavior, Razorpay sandbox payment, R2 file delivery, or end-to-end checkout.
+- Sales remain hard-disabled.
