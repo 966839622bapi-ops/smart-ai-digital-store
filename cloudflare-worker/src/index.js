@@ -158,13 +158,10 @@ async function confirmPayment(request, env) {
     return json({ error: "Payment is not captured or order details do not match" }, 409);
   }
 
-  const update = await env.DB.prepare(
-    "UPDATE orders SET payment_status = 'paid', provider_payment_id = ?, paid_at = COALESCE(paid_at, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE order_id = ? AND amount_paise = ? AND (payment_status IN ('created','authorized') OR (payment_status = 'paid' AND provider_payment_id = ?))",
-  ).bind(paymentId, order.order_id, payment.amount, paymentId).run();
-  if (!update.meta?.changes) return json({ error: "Payment conflicts with the current order state" }, 409);
-
-  // Issue at most one download token per order. This prevents repeated
-  // confirmation callbacks from creating unlimited fresh download links.
+  // Issue at most one download token per order. Prepare the token first,
+  // then atomically mark the order paid AND insert its token in one D1 batch.
+  // If token insertion fails (including a concurrent callback hitting the
+  // unique index), D1 rolls back the paid-state update as well.
   const existingToken = await env.DB.prepare(
     "SELECT token_id FROM download_tokens WHERE order_id = ? LIMIT 1",
   ).bind(order.order_id).first();
@@ -174,13 +171,19 @@ async function confirmPayment(request, env) {
   const expiresAt = Math.floor(Date.now() / 1000) + TOKEN_TTL_SECONDS;
   const token = await signToken({ tokenId, orderId: order.order_id, product: order.product_id, exp: expiresAt }, env.DOWNLOAD_SIGNING_SECRET);
   const tokenHash = await sha256Hex(token);
+  const markPaid = env.DB.prepare(
+    "UPDATE orders SET payment_status = 'paid', provider_payment_id = ?, paid_at = COALESCE(paid_at, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE order_id = ? AND amount_paise = ? AND (payment_status IN ('created','authorized') OR (payment_status = 'paid' AND provider_payment_id = ?))",
+  ).bind(paymentId, order.order_id, payment.amount, paymentId);
+  const insertToken = env.DB.prepare(
+    "INSERT INTO download_tokens (token_id, order_id, product_id, token_hash, expires_at, max_downloads) VALUES (?, ?, ?, ?, ?, 3)",
+  ).bind(tokenId, order.order_id, order.product_id, tokenHash, expiresAt);
   try {
-    await env.DB.prepare(
-      "INSERT INTO download_tokens (token_id, order_id, product_id, token_hash, expires_at, max_downloads) VALUES (?, ?, ?, ?, ?, 3)",
-    ).bind(tokenId, order.order_id, order.product_id, tokenHash, expiresAt).run();
+    const results = await env.DB.batch([markPaid, insertToken]);
+    if (!results[0]?.meta?.changes) return json({ error: "Payment conflicts with the current order state" }, 409);
   } catch {
-    // The unique index is the final guard if simultaneous callbacks race.
-    return json({ error: "A download link has already been issued for this order" }, 409);
+    // D1 batch is transactional: a failed insert does not leave an order
+    // marked paid without the corresponding download-token record.
+    return json({ error: "Could not issue the download link; contact store support before retrying" }, 503);
   }
 
   return json({ paid: true, downloadUrl: "/api/download?token=" + encodeURIComponent(token), expiresAt });
