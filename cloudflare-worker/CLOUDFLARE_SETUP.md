@@ -32,7 +32,7 @@ After deployment:
 - Do not try to enable sales as part of this smoke test.
 
 ## D. Before any sale can be enabled
-The current scaffold does not yet create payment orders, verify Razorpay signatures/webhooks, record paid orders, issue tokens, prevent token replay, or enforce per-order download limits. These are mandatory implementation tasks before launch. Add durable order state (for example, Cloudflare D1), verify the gateway payment server-side, and issue a short-lived download token only after a verified successful payment.
+The Worker source includes payment-order creation, Razorpay signature/webhook verification, D1 order records, and protected token-based downloads, but these routes remain hard-disabled. Payment confirmation uses a transactional D1 batch to mark an order paid and insert its one-time token together. This atomic behavior still requires live D1 integration testing and Razorpay sandbox verification before launch.
 
 ## Current state
 No R2 bucket has been created by this code change. The Worker has not been deployed. The payment flow is not implemented. Sales and paid downloads must remain disabled.
