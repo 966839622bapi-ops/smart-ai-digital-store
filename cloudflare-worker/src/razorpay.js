@@ -33,3 +33,18 @@ export async function verifyWebhookSignature({ rawBody, signature, webhookSecret
   const expected = await hmacSha256Hex(webhookSecret, rawBody);
   return constantTimeEqual(expected, signature.toLowerCase());
 }
+
+
+// A captured event must match the exact local order before it can mark an order paid.
+export function matchesCapturedPayment(payment, order, providerOrderId) {
+  return Boolean(
+    payment && order &&
+    typeof payment.id === "string" && payment.id.length > 0 &&
+    payment.status === "captured" &&
+    payment.order_id === providerOrderId &&
+    Number.isInteger(payment.amount) &&
+    payment.amount === order.amount_paise &&
+    payment.currency === "INR" &&
+    order.currency === "INR"
+  );
+}
