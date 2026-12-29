@@ -180,7 +180,7 @@ async function confirmPayment(request, env) {
     "UPDATE orders SET payment_status = 'paid', provider_payment_id = ?, paid_at = COALESCE(paid_at, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE order_id = ? AND amount_paise = ? AND (payment_status IN ('created','authorized') OR (payment_status = 'paid' AND provider_payment_id = ?))",
   ).bind(paymentId, order.order_id, payment.amount, paymentId);
   const insertToken = env.DB.prepare(
-    "INSERT INTO download_tokens (token_id, order_id, product_id, token_hash, expires_at, max_downloads) SELECT ?, order_id, product_id, ?, ?, ?, 3 FROM orders WHERE order_id = ? AND payment_status = 'paid' AND provider_payment_id = ?",
+    "INSERT INTO download_tokens (token_id, order_id, product_id, token_hash, expires_at, max_downloads) SELECT ?, order_id, product_id, ?, ?, 3 FROM orders WHERE order_id = ? AND payment_status = 'paid' AND provider_payment_id = ?",
   ).bind(tokenId, tokenHash, expiresAt, order.order_id, paymentId);
   try {
     const results = await env.DB.batch([markPaid, insertToken]);
