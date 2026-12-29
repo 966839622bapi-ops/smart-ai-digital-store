@@ -53,3 +53,44 @@ Additional Worker secrets required for a future integration:
 The Razorpay key ID is public configuration, but set it as a Worker secret/config value for consistency. Never add any secret to GitHub or browser JavaScript.
 
 **Important:** These routes are still blocked by the hard-coded `SALES_ENABLED = false`. Do not change it yet. The storefront frontend is not connected to these endpoints, live D1/R2 bindings have not been configured, and no real Razorpay test transaction has been completed. Bundle checkout is not implemented; only the five individual guide products are mapped. The payment and delivery system is not ready for customers.
+
+## E. Exact Wrangler preparation commands (account owner runs these)
+
+Run these from the `cloudflare-worker/` directory after installing Node.js and Wrangler and logging in with the correct Cloudflare account:
+
+```sh
+npx wrangler login
+npx wrangler r2 bucket create smart-ai-digital-store-paid-files
+npx wrangler d1 create smart-ai-digital-store-orders
+```
+
+Copy the D1 `database_id` returned by the create command into `wrangler.toml`; keep the database name exactly aligned with the command above. Replace the R2 placeholder with `smart-ai-digital-store-paid-files`.
+
+Before applying migrations, inspect the target account and database name carefully. Then run:
+
+```sh
+npx wrangler d1 migrations apply DB --remote
+```
+
+Upload the five approved PDFs to the private bucket using the exact object keys listed in section A. Use the Cloudflare dashboard's R2 upload interface or Wrangler's R2 object put command; do not enable public bucket access. Confirm each object exists in the private bucket before deploying.
+
+Set the required secrets interactively (the commands prompt securely; never put secret values in shell history or repository files):
+
+```sh
+npx wrangler secret put DOWNLOAD_SIGNING_SECRET
+npx wrangler secret put RAZORPAY_KEY_ID
+npx wrangler secret put RAZORPAY_KEY_SECRET
+npx wrangler secret put RAZORPAY_WEBHOOK_SECRET
+```
+
+Only after the placeholders are replaced and the account owner has reviewed the target Worker name, deploy this separate Worker:
+
+```sh
+npx wrangler deploy
+```
+
+Then perform the disabled-by-default smoke tests in section C. The health endpoint should report `salesEnabled: false`; all payment/download API routes should remain blocked with HTTP 503. Do not connect the storefront or enable sales during this preparation.
+
+## F. What has and has not been completed
+
+Repository work has prepared the Worker source, schema migrations, setup instructions and automated regression tests. It has **not** created Cloudflare resources, uploaded private files, configured secrets, deployed this Worker, connected the storefront, or completed Razorpay sandbox/D1/R2 end-to-end tests. Those steps require the store owner's Cloudflare account and must be performed there; no account credentials should be shared in chat.
