@@ -35,7 +35,7 @@ After deployment:
 The Worker source includes payment-order creation, Razorpay signature/webhook verification, D1 order records, and protected token-based downloads, but these routes remain hard-disabled. Payment confirmation uses a transactional D1 batch to mark an order paid and insert its one-time token together. This atomic behavior still requires live D1 integration testing and Razorpay sandbox verification before launch.
 
 ## Current state
-No R2 bucket has been created by this code change. The Worker has not been deployed. The payment flow is not implemented. Sales and paid downloads must remain disabled.
+No R2 bucket has been created by this code change. The Worker has not been deployed. The payment flow is scaffolded in code but remains hard-disabled. Sales and paid downloads must remain disabled.
 
 ## Payment API routes now scaffolded (still disabled)
 The Worker source now includes:
