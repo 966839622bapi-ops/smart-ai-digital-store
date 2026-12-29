@@ -6,33 +6,35 @@
 - GitHub: https://github.com/966839622bapi-ops/smart-ai-digital-store
 - Proposed pricing: ₹49 per guide; ₹199 for the five-guide bundle (not live).
 
-## Completed in repository
-- [x] Initial responsive catalogue page source updated.
-- [x] PWA manifest, icon and install prompt references added in the page source (deployment must be verified).
-- [x] Five bilingual Odia + English Markdown guide drafts created in `products/`.
-- [x] Three free text resources created in `resources/`.
-- [x] README explains that product drafts need proofreading, Odia font layout, PDF export and QA.
+## Completed and verified (2026-12-29)
+- [x] Initial responsive catalogue page source exists.
+- [x] PWA manifest, icon, install prompt and service worker source exist (live deployment still needs verification).
+- [x] Five Odia/English Markdown guide drafts exist in `products/`.
+- [x] Three free text resources exist in `resources/`.
+- [x] Five corrected Odia PDF files were rebuilt outside the public repository using Noto Sans Oriya.
+- [x] All five PDFs were checked: 2 pages each; Odia text extracts; Noto Sans Oriya fonts are embedded.
+- [x] Five-PDF ZIP archive was created and ZIP integrity/listing check passed.
+- [x] A GitHub Actions artifact containing the previous PDF/ZIP build was recovered.
 
-## Not yet completed / must be verified
-- [ ] Proofread all five guides, including Odia spelling and factual accuracy.
-- [ ] Create professionally formatted PDFs with an embedded Odia-capable font.
-- [ ] Review every PDF on Android to confirm Odia characters render correctly.
-- [ ] Create and verify the five-product ZIP bundle.
-- [ ] Check repository visibility and ensure paid source files are not publicly exposed.
-- [ ] Add product descriptions, terms, refund policy, privacy policy and contact details.
+## Still pending — do not launch sales yet
+- [ ] Proofread all five guides for Odia spelling, factual accuracy and completeness.
+- [ ] Review every PDF on an actual Android device for readability and layout.
+- [ ] Ensure paid source manuscripts and final PDFs are stored privately, not in the public repository.
+- [ ] Add accurate product descriptions, terms, refund policy, privacy policy and contact details.
 - [ ] Complete payment gateway onboarding and required business/KYC verification.
-- [ ] Implement payment creation and verification securely on the server; never expose secret keys in browser code or a public repository.
+- [ ] Implement server-side payment creation and verification; never expose secret keys in browser code or a public repository.
 - [ ] Implement order records and protected post-payment downloads.
-- [ ] Test successful payment, failed payment, duplicate callback and download access.
+- [ ] Test successful payment, failed payment, duplicate callback, expired link and unauthorized download.
 - [ ] Verify the live Cloudflare deployment reflects the latest repository changes.
 - [ ] Test the website and PWA installation on Android.
 - [ ] Native Play Store publication is separate and is not completed by making a PWA.
 
 ## Important customer-facing rules
-- Do not advertise products as available until the PDFs and secure checkout are ready.
+- Do not advertise products as available until PDFs and secure checkout are ready.
 - Do not promise guaranteed income or results.
 - Show accurate delivery details, contact information and refund terms.
 - Do not collect unnecessary personal information.
+- Keep all payment buttons and paid checkout disabled until the complete test plan passes.
 
 ## Current status
-The five products are Markdown drafts, not finished sale-ready PDFs. Payment processing, protected delivery and live deployment of the latest changes remain pending verification.
+The five corrected Odia PDFs and their ZIP have passed local file-integrity, PDF page-count, text-extraction and embedded-font checks. Android-device review has not been confirmed. The current website is a static catalogue; it does not yet provide payment processing or protected paid downloads. No paid PDFs have been added to the public website. Payment activation remains disabled.
