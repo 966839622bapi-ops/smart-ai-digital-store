@@ -140,3 +140,10 @@ The five corrected Odia PDFs and their ZIP have passed local file-integrity, PDF
 - GitHub Actions run #31 for commit `6125fbadedb652a94636316ead82f0aa278ad8f3`: completed successfully. Node test step and Python SQLite test step both succeeded.
 - Scope limitation: CI validates Node unit tests and SQLite-compatible schema/query behavior. It does not prove Cloudflare D1 production behavior, Razorpay sandbox payment, R2 file delivery, or end-to-end checkout.
 - Sales remain hard-disabled.
+
+### Cloudflare account setup runbook (29 Dec 2026)
+- [x] Added exact Wrangler preparation commands for private R2 bucket creation, D1 database creation, remote migration application, secret configuration, and separate Worker deployment.
+- [x] Clarified that payment endpoints are scaffolded in code but remain hard-disabled.
+- [ ] Account owner must create the actual R2/D1 resources, upload all five PDFs privately, configure secrets, and deploy the separate Worker.
+- [ ] Verify the health endpoint and disabled API responses on the deployed Worker before any checkout integration.
+- [ ] Complete live D1, R2, and Razorpay test-mode transactions/downloads. Do not enable sales before all tests pass.
