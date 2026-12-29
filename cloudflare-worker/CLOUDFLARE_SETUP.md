@@ -36,3 +36,20 @@ The current scaffold does not yet create payment orders, verify Razorpay signatu
 
 ## Current state
 No R2 bucket has been created by this code change. The Worker has not been deployed. The payment flow is not implemented. Sales and paid downloads must remain disabled.
+
+## Payment API routes now scaffolded (still disabled)
+The Worker source now includes:
+- `POST /api/create-order`: creates a Razorpay order server-side for one of the five single PDFs at ₹49 (₹4,900 paise) and stores the provider order ID in D1.
+- `POST /api/razorpay/webhook`: verifies the exact raw-body webhook HMAC and accepts captured-payment events only when order ID, amount and INR currency match the D1 order.
+- `POST /api/confirm-payment`: verifies the Checkout signature, fetches the payment from Razorpay's API, checks captured status/order/amount/currency, marks the order paid, and returns a short-lived signed download URL.
+- `GET /api/download`: checks token signature and hash, paid order status, expiry, revocation and download limit before reading the PDF from private R2.
+
+Additional Worker secrets required for a future integration:
+- `RAZORPAY_KEY_ID`
+- `RAZORPAY_KEY_SECRET`
+- `RAZORPAY_WEBHOOK_SECRET`
+- `DOWNLOAD_SIGNING_SECRET`
+
+The Razorpay key ID is public configuration, but set it as a Worker secret/config value for consistency. Never add any secret to GitHub or browser JavaScript.
+
+**Important:** These routes are still blocked by the hard-coded `SALES_ENABLED = false`. Do not change it yet. The storefront frontend is not connected to these endpoints, live D1/R2 bindings have not been configured, and no real Razorpay test transaction has been completed. Bundle checkout is not implemented; only the five individual guide products are mapped. The payment and delivery system is not ready for customers.
