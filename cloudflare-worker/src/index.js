@@ -174,9 +174,14 @@ async function confirmPayment(request, env) {
   const expiresAt = Math.floor(Date.now() / 1000) + TOKEN_TTL_SECONDS;
   const token = await signToken({ tokenId, orderId: order.order_id, product: order.product_id, exp: expiresAt }, env.DOWNLOAD_SIGNING_SECRET);
   const tokenHash = await sha256Hex(token);
-  await env.DB.prepare(
-    "INSERT INTO download_tokens (token_id, order_id, product_id, token_hash, expires_at, max_downloads) VALUES (?, ?, ?, ?, ?, 3)",
-  ).bind(tokenId, order.order_id, order.product_id, tokenHash, expiresAt).run();
+  try {
+    await env.DB.prepare(
+      "INSERT INTO download_tokens (token_id, order_id, product_id, token_hash, expires_at, max_downloads) VALUES (?, ?, ?, ?, ?, 3)",
+    ).bind(tokenId, order.order_id, order.product_id, tokenHash, expiresAt).run();
+  } catch {
+    // The unique index is the final guard if simultaneous callbacks race.
+    return json({ error: "A download link has already been issued for this order" }, 409);
+  }
 
   return json({ paid: true, downloadUrl: "/api/download?token=" + encodeURIComponent(token), expiresAt });
 }
