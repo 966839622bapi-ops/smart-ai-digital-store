@@ -121,3 +121,9 @@ The five corrected Odia PDFs and their ZIP have passed local file-integrity, PDF
 ### Download-token SQL correction (29 Dec 2026)
 - Corrected the token INSERT ... SELECT statement so its selected value count matches the six target columns; the previous SQL had one extra selected expression and would fail when confirmation reached token insertion.
 - Payment remains hard-disabled. This SQL correction still needs execution against a real D1 database and end-to-end sandbox verification before sales can be enabled.
+
+### SQLite schema regression tests (29 Dec 2026)
+- Added Python standard-library SQLite tests that apply both D1 migrations and exercise the exact paid-order UPDATE and download-token INSERT ... SELECT SQL.
+- Coverage: valid token creation, mismatched payment ID creates no token, and the unique order index rejects a second token.
+- GitHub Actions now runs both Node tests and the SQLite regression tests.
+- The connector did not return a workflow run for the latest push commit; CI execution remains unverified. SQLite tests are a local SQLite compatibility check, not a substitute for Cloudflare D1 integration or Razorpay sandbox tests.
