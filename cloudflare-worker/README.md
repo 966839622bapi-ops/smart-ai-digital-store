@@ -1,22 +1,37 @@
-# Private download Worker — setup scaffold
+# SMART AI DIGITAL STORE — Cloudflare Worker
 
-This is a separate Cloudflare Worker scaffold. It is deliberately fail-closed: paid downloads return HTTP 503 unless both code and environment flags are enabled. Do not enable either flag yet.
+This Worker contains a **disabled-by-default** Razorpay and private-download backend scaffold. It is not live until separately configured and deployed.
 
-## Required Cloudflare setup
-1. Create a new **private** R2 bucket. Do not enable public access or attach an r2.dev public URL.
-2. Upload the five corrected PDFs to the bucket using the exact filenames listed in `src/index.js`.
-3. Install Wrangler locally and run `npx wrangler login`.
-4. Replace `REPLACE_WITH_PRIVATE_R2_BUCKET_NAME` in `wrangler.toml`.
-5. From this directory, run `npx wrangler secret put DOWNLOAD_SIGNING_SECRET` and set a long random secret. Never commit it.
-6. Deploy this Worker separately from the existing static storefront.
+## Routes
 
-## Important security status
-- The Worker currently has only a health endpoint and a signed-token download verifier.
-- **Payment order creation, Razorpay signature/webhook verification, durable order records, and download-token issuance are NOT implemented.**
-- The download route is intentionally disabled by a hard-coded false switch and the environment flag.
-- Do not change the switches until the payment provider's server-side verification and order handling have been implemented and tested.
-- Token format expected by the verifier: `base64url(JSON).base64url(HMAC-SHA256(payload-part))`, with JSON fields `product`, `exp` (Unix seconds), and `orderId`. Token issuance must happen only after a verified successful payment, on the server.
-- Tokens currently have no one-time-use ledger. Before launch, add durable order/token state (for example, a D1 database) to prevent replay and enforce order ownership/download limits.
+- `GET /api/health` — health status; reports sales disabled.
+- `POST /api/create-order` — creates a Razorpay order for one of five allowlisted guides (₹49 each) and records it in D1.
+- `POST /api/razorpay/webhook` — verifies the exact raw-body webhook signature and validates captured payment/order details.
+- `POST /api/confirm-payment` — verifies Checkout HMAC and independently fetches the payment from Razorpay before issuing a short-lived download token.
+- `GET /api/download?token=...` — verifies the signed token, hashed D1 record, paid order, expiry and download limit, then streams the object from private R2.
 
-## Local checks
-Run `npx wrangler dev` from this directory. Check `GET /api/health` and confirm `GET /api/download` returns 503 while sales are disabled.
+All routes except health are blocked by the hard-coded `SALES_ENABLED = false` in `src/index.js`. The environment variable cannot override this code guard. Do not change it until the full checklist has passed.
+
+## Cloudflare setup (not yet completed)
+
+1. Create a **private** R2 bucket; do not enable public access or an `r2.dev` public URL.
+2. Upload the five corrected PDFs using the exact filenames in `src/index.js`.
+3. Create a D1 database and apply migrations from `migrations/`.
+4. Replace the placeholder R2 bucket and D1 database values in `wrangler.toml`.
+5. Configure Worker secrets: `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, and `DOWNLOAD_SIGNING_SECRET`.
+6. Deploy this Worker separately from the static storefront and test in Razorpay test mode.
+7. Connect the storefront only after end-to-end tests pass.
+
+Never commit credentials or place Razorpay secret keys in browser code.
+
+## Local tests
+
+Run `npm test` from this directory using Node.js 22 or a compatible current Node release. These tests cover signature helpers and the disabled-by-default API guard. They do not substitute for Cloudflare D1/R2 integration tests or Razorpay sandbox transactions.
+
+## Current limitations
+
+- Sales and downloads remain disabled in code.
+- R2/D1 resources and secrets have not been configured here.
+- The storefront is not connected to these API routes.
+- Only five individual guides at ₹49 each are allowlisted; the proposed ₹199 bundle is not implemented.
+- No live Razorpay test transaction, real download, Android-device check, or production deployment has been verified.
