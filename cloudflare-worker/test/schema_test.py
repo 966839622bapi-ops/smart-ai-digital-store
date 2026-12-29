@@ -63,5 +63,21 @@ class DownloadTokenSchemaTests(unittest.TestCase):
         self.assertEqual(self.db.execute("SELECT COUNT(*) FROM download_tokens").fetchone()[0], 1)
 
 
+    def test_wrong_amount_cannot_mark_order_paid(self):
+        with self.db:
+            changed = self.db.execute(UPDATE_PAID, ("pay-1", "internal-1", 1, "pay-1")).rowcount
+        self.assertEqual(changed, 0)
+        status = self.db.execute("SELECT payment_status FROM orders WHERE order_id = 'internal-1'").fetchone()[0]
+        self.assertEqual(status, "created")
+
+    def test_failed_order_cannot_be_settled(self):
+        self.db.execute("UPDATE orders SET payment_status = 'failed' WHERE order_id = 'internal-1'")
+        with self.db:
+            changed = self.db.execute(UPDATE_PAID, ("pay-1", "internal-1", 4900, "pay-1")).rowcount
+        self.assertEqual(changed, 0)
+        status = self.db.execute("SELECT payment_status FROM orders WHERE order_id = 'internal-1'").fetchone()[0]
+        self.assertEqual(status, "failed")
+
+
 if __name__ == "__main__":
     unittest.main()
