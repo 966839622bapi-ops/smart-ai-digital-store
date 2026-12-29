@@ -147,3 +147,11 @@ The five corrected Odia PDFs and their ZIP have passed local file-integrity, PDF
 - [ ] Account owner must create the actual R2/D1 resources, upload all five PDFs privately, configure secrets, and deploy the separate Worker.
 - [ ] Verify the health endpoint and disabled API responses on the deployed Worker before any checkout integration.
 - [ ] Complete live D1, R2, and Razorpay test-mode transactions/downloads. Do not enable sales before all tests pass.
+
+### Storefront/backend integration safety checks (29 Dec 2026)
+- [x] Added automated regression tests confirming all five single-product IDs match the backend allowlist.
+- [x] Added a test confirming the unsupported bundle remains explicitly marked as unsupported.
+- [x] Added tests confirming product cards have no checkout controls and the storefront continues to disclose that proposed prices are not active payment requests.
+- [ ] Run the GitHub Actions workflow and verify its result for this commit.
+- [ ] After separate Worker deployment, decide and configure a strict allowed-origin CORS policy before any browser-to-Worker API connection. Do not use wildcard origins with credentialed requests.
+- [ ] Keep checkout disconnected until D1/R2 setup, Razorpay test-mode, and protected-download tests are complete.
