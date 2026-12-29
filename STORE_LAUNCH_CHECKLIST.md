@@ -111,3 +111,9 @@ The five corrected Odia PDFs and their ZIP have passed local file-integrity, PDF
 - [x] Made token insertion conditional on the matching order being marked paid with the same provider payment ID.
 - [ ] Verify D1 batch rollback and uniqueness behavior against a real test database before launch.
 - [ ] Decide whether download attempts consumed by interrupted streams are acceptable; currently the attempt is counted before streaming completes.
+
+### D1 settlement response guard (29 Dec 2026)
+- Added a pure unit-tested guard requiring both D1 batch statements to report a changed row before payment confirmation returns a download URL.
+- Added tests for successful update+insert, zero-row token insert, zero-row paid update, and empty/missing batch results.
+- GitHub Actions run for the latest test commit was not returned; do not treat CI as passed.
+- Still pending: run the full Node test suite in CI and verify D1 batch rollback/unique-index behavior against a real Cloudflare D1 database before enabling sales.
