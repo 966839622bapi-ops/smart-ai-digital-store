@@ -163,6 +163,13 @@ async function confirmPayment(request, env) {
   ).bind(paymentId, order.order_id, payment.amount, paymentId).run();
   if (!update.meta?.changes) return json({ error: "Payment conflicts with the current order state" }, 409);
 
+  // Issue at most one download token per order. This prevents repeated
+  // confirmation callbacks from creating unlimited fresh download links.
+  const existingToken = await env.DB.prepare(
+    "SELECT token_id FROM download_tokens WHERE order_id = ? LIMIT 1",
+  ).bind(order.order_id).first();
+  if (existingToken) return json({ error: "A download link has already been issued for this order" }, 409);
+
   const tokenId = randomId("tok_");
   const expiresAt = Math.floor(Date.now() / 1000) + TOKEN_TTL_SECONDS;
   const token = await signToken({ tokenId, orderId: order.order_id, product: order.product_id, exp: expiresAt }, env.DOWNLOAD_SIGNING_SECRET);
