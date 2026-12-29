@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker from "../src/index.js";
+import worker, { isSettlementBatchSuccessful } from "../src/index.js";
 
 test("health endpoint reports sales disabled", async () => {
   const response = await worker.fetch(new Request("https://store.example/api/health"), {});
@@ -63,4 +63,13 @@ test("API remains fail-closed for repeated confirmation callbacks", async () => 
     { STORE_SALES_ENABLED: "true" },
   );
   assert.equal(response.status, 503);
+});
+
+
+test("settlement requires both the paid-order update and token insert", () => {
+  assert.equal(isSettlementBatchSuccessful([{ meta: { changes: 1 } }, { meta: { changes: 1 } }]), true);
+  assert.equal(isSettlementBatchSuccessful([{ meta: { changes: 1 } }, { meta: { changes: 0 } }]), false);
+  assert.equal(isSettlementBatchSuccessful([{ meta: { changes: 0 } }, { meta: { changes: 1 } }]), false);
+  assert.equal(isSettlementBatchSuccessful([]), false);
+  assert.equal(isSettlementBatchSuccessful(null), false);
 });
