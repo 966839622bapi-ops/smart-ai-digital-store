@@ -78,3 +78,12 @@ The five corrected Odia PDFs and their ZIP have passed local file-integrity, PDF
 - [ ] Apply migration 0002 to the live D1 database after checking for duplicate order tokens.
 - [ ] Add a customer support/reissue process for expired or lost download links before sales launch.
 - [ ] Run local and GitHub Actions tests; verify real D1 transaction behavior before launch.
+
+
+## Storefront pre-launch clarity (2026-12-29)
+- [x] Added stable product identifiers to the five single-guide catalogue cards to align future checkout integration with the Worker allowlist.
+- [x] Clarified that ₹49 / ₹199 are proposed prices only, not active prices or payment requests.
+- [x] Explicitly disclosed that the ₹199 bundle checkout and ZIP delivery are not implemented in the backend.
+- [x] Added customer-facing pre-purchase notes: paid downloads are unavailable, no payment details are being collected, and guides do not guarantee income.
+- [ ] Add verified business contact details, privacy policy, terms and refund policy before any sales launch.
+- [ ] Confirm all visible catalogue descriptions match the final corrected PDFs.
