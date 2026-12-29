@@ -11,6 +11,11 @@ const PRODUCTS = {
 const SALES_ENABLED = false; // Keep false until account setup and full end-to-end tests are complete.
 const TOKEN_TTL_SECONDS = 15 * 60;
 
+// D1 batch must update the order and insert exactly one download token.
+export function isSettlementBatchSuccessful(results) {
+  return Boolean(results?.[0]?.meta?.changes && results?.[1]?.meta?.changes);
+}
+
 function json(data, status = 200) {
   return Response.json(data, {
     status,
@@ -179,7 +184,7 @@ async function confirmPayment(request, env) {
   ).bind(tokenId, tokenHash, expiresAt, order.order_id, paymentId);
   try {
     const results = await env.DB.batch([markPaid, insertToken]);
-    if (!results[0]?.meta?.changes || !results[1]?.meta?.changes) {
+    if (!isSettlementBatchSuccessful(results)) {
       // A zero-row token insert must never be reported as a successful settlement.
       // The INSERT ... SELECT is constrained to the exact paid order/payment pair.
       return json({ error: "Payment conflicts with the current order state or token could not be issued" }, 409);
