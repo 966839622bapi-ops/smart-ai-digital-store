@@ -130,9 +130,10 @@ async function handleWebhook(request, env) {
   ).bind(payment.order_id).first();
   if (!order || !matchesCapturedPayment(payment, order, payment.order_id)) return text("Order mismatch", 409);
 
-  await env.DB.prepare(
+  const update = await env.DB.prepare(
     "UPDATE orders SET payment_status = 'paid', provider_payment_id = ?, paid_at = COALESCE(paid_at, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE order_id = ? AND amount_paise = ? AND (payment_status IN ('created','authorized') OR (payment_status = 'paid' AND provider_payment_id = ?))",
   ).bind(payment.id, order.order_id, payment.amount, payment.id).run();
+  if (!update.meta?.changes) return text("Payment conflicts with the current order state", 409);
   return json({ received: true });
 }
 
@@ -157,9 +158,10 @@ async function confirmPayment(request, env) {
     return json({ error: "Payment is not captured or order details do not match" }, 409);
   }
 
-  await env.DB.prepare(
-    "UPDATE orders SET payment_status = 'paid', provider_payment_id = ?, paid_at = COALESCE(paid_at, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE order_id = ? AND amount_paise = ?",
-  ).bind(paymentId, order.order_id, payment.amount).run();
+  const update = await env.DB.prepare(
+    "UPDATE orders SET payment_status = 'paid', provider_payment_id = ?, paid_at = COALESCE(paid_at, strftime('%Y-%m-%dT%H:%M:%fZ', 'now')) WHERE order_id = ? AND amount_paise = ? AND (payment_status IN ('created','authorized') OR (payment_status = 'paid' AND provider_payment_id = ?))",
+  ).bind(paymentId, order.order_id, payment.amount, paymentId).run();
+  if (!update.meta?.changes) return json({ error: "Payment conflicts with the current order state" }, 409);
 
   const tokenId = randomId("tok_");
   const expiresAt = Math.floor(Date.now() / 1000) + TOKEN_TTL_SECONDS;
