@@ -86,7 +86,7 @@ The five corrected Odia PDFs and their ZIP have passed local file-integrity, PDF
 - [x] Explicitly disclosed that the ₹199 bundle checkout and ZIP delivery are not implemented in the backend.
 - [x] Added customer-facing pre-purchase notes: paid downloads are unavailable, no payment details are being collected, and guides do not guarantee income.
 - [ ] Add verified business contact details, privacy policy, terms and refund policy before any sales launch.
-- [ ] Confirm all visible catalogue descriptions match the final corrected PDFs.
+- [x] Compared the five catalogue descriptions against extracted text from the five corrected PDFs; revised the descriptions to reflect each guide’s actual topics.\n- [ ] Complete a full human Odia proofreading pass for spelling, grammar and factual accuracy before sales launch.
 
 
 ## Policy draft preparation (2026-12-29)
