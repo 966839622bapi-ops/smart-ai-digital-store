@@ -36,5 +36,14 @@
 - Do not collect unnecessary personal information.
 - Keep all payment buttons and paid checkout disabled until the complete test plan passes.
 
+## Secure download backend scaffold (2026-12-29)
+- [x] Added a separate Cloudflare Worker scaffold under `cloudflare-worker/`.
+- [x] Added a health endpoint and signed, expiring download-token verification with a fixed product-to-object allowlist.
+- [x] Kept the download endpoint fail-closed; sales are hard-disabled in code and environment configuration.
+- [ ] Create and bind a private Cloudflare R2 bucket; upload corrected PDFs privately.
+- [ ] Deploy and test the Worker separately; deployment has NOT been performed from this repository change.
+- [ ] Implement payment order creation, server-side gateway signature/webhook verification, durable order records, token issuance and replay/download-limit controls.
+- [ ] Run the full payment/download test matrix before enabling sales.
+
 ## Current status
-The five corrected Odia PDFs and their ZIP have passed local file-integrity, PDF page-count, text-extraction and embedded-font checks. Android-device review has not been confirmed. The current website is a static catalogue; it does not yet provide payment processing or protected paid downloads. No paid PDFs have been added to the public website. Payment activation remains disabled.
+The five corrected Odia PDFs and their ZIP have passed local file-integrity, PDF page-count, text-extraction and embedded-font checks. Android-device review has not been confirmed. The storefront remains a static catalogue. A separate download Worker scaffold now exists in the repository, but it is not deployed and its paid-download route is deliberately disabled. Payment processing and protected delivery are not live. No paid PDFs have been added to the public website. Payment activation remains disabled.
