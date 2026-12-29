@@ -70,3 +70,11 @@ The five corrected Odia PDFs and their ZIP have passed local file-integrity, PDF
 - [ ] Connect the storefront UI to the API only after backend configuration and sandbox testing.
 - [ ] Perform Razorpay test-mode transactions and full protected-download tests.
 - [ ] Implement bundle order and ZIP delivery separately; bundle is not currently supported by the Worker.
+
+
+## Download-token replay hardening (2026-12-29)
+- [x] Prevent repeated payment confirmation from issuing multiple download tokens for the same order.
+- [x] Add D1 unique index migration enforcing one token row per order.
+- [ ] Apply migration 0002 to the live D1 database after checking for duplicate order tokens.
+- [ ] Add a customer support/reissue process for expired or lost download links before sales launch.
+- [ ] Run local and GitHub Actions tests; verify real D1 transaction behavior before launch.
