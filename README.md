@@ -1,31 +1,31 @@
 # SMART AI DIGITAL STORE
 
-A first, responsive storefront landing page for the project.
+A mobile-first static catalogue for Odia and English digital learning products.
 
-## Current status
-- Responsive bilingual (Odia/English) landing page.
-- Digital product category preview.
-- No real products, checkout, payment processing, or file delivery are active yet.
+## Current verified project status
+- Responsive storefront catalogue source is present in `index.html`.
+- PWA manifest, icon, install prompt and service worker source are present.
+- Five guide manuscripts are present in `products/` as editable Markdown drafts.
+- Five corrected Odia PDF editions were generated outside this public repository using Noto Sans Oriya.
+- Each corrected PDF was checked locally: two pages, Odia text extraction works, and Noto Sans Oriya is embedded.
+- The five-PDF ZIP passed a local archive integrity and contents check.
+- A launch checklist records completed QA and remaining launch blockers: [STORE_LAUNCH_CHECKLIST.md](./STORE_LAUNCH_CHECKLIST.md).
 
-## Free publishing
-This is a static website and can be hosted with GitHub Pages on a public repository, subject to GitHub's current plan and Pages availability. Open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save. GitHub will show the published URL when deployment completes.
+## Sales status: NOT ACTIVE
+The live catalogue is a static website. It does not currently create orders, process payments, verify payment callbacks, or deliver protected paid downloads. Product prices shown on the page are proposed only. No paid order should be accepted until the complete checkout and download flow has been implemented and tested.
 
-## Next development steps
-1. Add real product descriptions and files that the store owner has rights to sell.
-2. Connect a payment provider available in the seller's country; provider fees and verification may apply.
-3. Implement secure payment confirmation and protected digital downloads.
-4. Add installable PWA support for Android. This is not yet a native Play Store app.
-5. Add transparent pricing rules; AI-suggested prices should be reviewed before publication.
+## Secure launch requirements
+1. Keep final paid PDFs and paid source files out of this public repository.
+2. Store paid files in a private object store (for example, a private Cloudflare R2 bucket).
+3. Use a server-side Worker/API to create payment orders and verify provider signatures/webhooks.
+4. Record verified orders server-side and issue short-lived, order-bound download access only after successful verification.
+5. Test successful, failed, duplicate, expired, and unauthorized payment/download cases.
+6. Publish accurate contact, privacy, terms, delivery, and refund information before enabling sales.
 
-Never put payment secrets or private API keys in this repository or browser-side code.
+Never put payment secrets, API private keys, or unrestricted paid-file URLs in this repository or browser-side code.
 
+## Free publishing and PWA
+This repository can host a static catalogue. The installable PWA is not a native Play Store app. Actual live deployment and Android installation must be checked separately.
 
-## Digital guide source drafts
-The first-edition bilingual guide manuscripts are stored in `products/`:
-- `01-ai-tools-guide-2026.md`
-- `02-digital-business-guide-2026.md`
-- `03-online-earning-guide-2026.md`
-- `04-chatgpt-odia-guide.md`
-- `05-ai-digital-services-catalogue.md`
-
-These are editable Markdown source drafts, not final designed PDF products. They must be proofread, formatted with an embedded Odia-capable font, exported to PDF, and reviewed before sale. Do not expose paid downloads until secure payment verification and protected delivery are implemented.
+## PDF build workflow
+The GitHub Actions workflow builds PDFs from the Markdown drafts using Pandoc and XeLaTeX. Its current Lohit Odia font build is not the same as the separately corrected Noto Sans Oriya PDFs; do not treat a new workflow artifact as the final approved PDFs without checking its output.
