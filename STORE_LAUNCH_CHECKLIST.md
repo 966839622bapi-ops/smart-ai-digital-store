@@ -50,3 +50,11 @@
 
 ## Current status
 The five corrected Odia PDFs and their ZIP have passed local file-integrity, PDF page-count, text-extraction and embedded-font checks. Android-device review has not been confirmed. The storefront remains a static catalogue. A separate download Worker scaffold now exists in the repository, but it is not deployed and its paid-download route is deliberately disabled. Payment processing and protected delivery are not live. No paid PDFs have been added to the public website. Payment activation remains disabled.
+
+## Razorpay verification groundwork (2026-12-29)
+- [x] Added isolated Razorpay Checkout HMAC-SHA256 signature verification helper.
+- [x] Added isolated Razorpay webhook HMAC-SHA256 verifier that checks the exact raw request body.
+- [x] Added four positive/negative signature tests; all four passed under Node.js 22 locally.
+- [ ] Integrate verified webhook processing with D1 order rows and strict order/amount/currency matching.
+- [ ] Implement server-side Razorpay order creation and payment confirmation handling.
+- [ ] Add durable idempotency, replay prevention, and token issuance only after verified payment.
